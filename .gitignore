@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+.wrangler
+
+# Never commit secrets
+.env
+.env.*
+.dev.vars
+*.pem
+
+# Reference reels belong to their creators; keep them local only
+*.mp4

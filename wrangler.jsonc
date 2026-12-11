@@ -1,0 +1,6 @@
+{
+  // Static site on Cloudflare Workers: `npm run build`, then `npx wrangler deploy`.
+  "name": "noctelle",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./dist" }
+}
