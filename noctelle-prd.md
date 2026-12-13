@@ -30,7 +30,7 @@ This is not a copy: the signature mechanic is kept and rebuilt around a new bran
 - **Notes split into three chapters, each with its own ingredients** — Teaches the top/heart/base structure while you scroll, which is what fragrance shoppers want to know.
 - **Ingredients drawn on canvas with deterministic seeds** — No stock footage; the same field on every load; it scales to any screen.
 - **Drag-to-spin plinth with snap-to-bottle** — The reference only shows clicks. Dragging makes it feel physical.
-- **Fictional house "Noctelle" (Paris — Lagos)** — Original names, notes and prices.
+- **Fictional house "Noctelle" (Paris)** — Original names, notes and prices.
 
 ### Goals
 
@@ -341,7 +341,7 @@ export type Scent = {
   notes: { top: string; heart: string; base: string }
 }
 
-export const brand = { name: 'Noctelle', sub: 'Maison de parfum · Paris — Lagos' }
+export const brand = { name: 'Noctelle', sub: 'Maison de parfum · Paris' }
 
 export const nav = ['Collection', 'The notes', 'Atelier', 'Gifting']
 
