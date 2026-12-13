@@ -130,7 +130,9 @@ export function Dive() {
     <section ref={section} className="relative" style={{ height: '520vh' }} aria-label={`Inside ${scent.name}: its notes`}>
       <div className="sticky top-0 h-dvh overflow-hidden">
         {/* Room */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_70%,#3b0d18_0%,#12060a_65%)]" />
+        {/* The top edge fades to exactly the page background (night), so when the browser rubber-bands
+            past the top of the page the area it reveals joins the room with no visible line. */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#12060a_0%,transparent_38%),radial-gradient(ellipse_at_50%_70%,#3b0d18_0%,#12060a_65%)]" />
         {/* The liquid, once we are inside it */}
         <div
           ref={flood}
