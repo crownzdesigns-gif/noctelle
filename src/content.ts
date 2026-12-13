@@ -17,7 +17,13 @@ export type Scent = {
 
 export const brand = { name: 'Noctelle', sub: 'Maison de parfum · Paris' }
 
-export const nav = ['Collection', 'The notes', 'Atelier', 'Gifting']
+/** Header links. Each href is the id of a section on the page. */
+export const nav = [
+  { label: 'Collection', href: '#collection' },
+  { label: 'The notes', href: '#notes' },
+  { label: 'Atelier', href: '#atelier' },
+  { label: 'Gifting', href: '#gifting' },
+]
 
 export const hero = {
   eyebrow: 'New · Extrait de parfum',
@@ -106,8 +112,45 @@ export const collection = {
 
 export const footer = {
   line: 'Noctelle is a concept fragrance house. Products are for demonstration.',
-  links: ['Boutiques', 'Samples', 'Care', 'Contact'],
+  links: [
+    { label: 'Boutiques', href: '#boutiques' },
+    { label: 'Samples', href: '#samples' },
+    { label: 'Care', href: '#care' },
+    { label: 'Contact', href: '#contact' },
+  ],
 }
+
+export const atelier = {
+  eyebrow: 'Atelier',
+  title: 'Made slowly, in small batches.',
+  body: 'Every Noctelle fragrance is blended by hand and left to rest for six weeks before bottling, so the notes have time to settle into each other.',
+  facts: [
+    { value: '20%', label: 'Perfume oil in every extrait' },
+    { value: '6 weeks', label: 'Resting time before bottling' },
+    { value: '5', label: 'Scents in the collection' },
+  ],
+}
+
+export const gifting = {
+  eyebrow: 'Gifting',
+  title: 'Give all five.',
+  body: 'Not sure which scent they will love? The Discovery Set holds the whole collection, so they can try each one and choose.',
+  set: {
+    id: 'discovery-set',
+    name: 'Discovery Set',
+    detail: '5 × 2 ml · gift-wrapped',
+    line: 'All five scents in travel vials, with a handwritten note.',
+    price: 45,
+  },
+}
+
+/** The footer links land here: four short answers, one per link. */
+export const info = [
+  { id: 'boutiques', title: 'Boutiques', body: 'Visit the Paris atelier by appointment, Tuesday to Saturday.' },
+  { id: 'samples', title: 'Samples', body: 'Every order can include two free 1 ml samples of your choice.' },
+  { id: 'care', title: 'Care', body: 'Keep your bottle capped, and away from heat and direct sunlight.' },
+  { id: 'contact', title: 'Contact', body: 'Questions about a scent or an order? Write to hello@noctelle.example.' },
+]
 
 export const assets = {
   /** Transparent PNG of each bottle, front-on, cap on. The label text is printed into the image. */

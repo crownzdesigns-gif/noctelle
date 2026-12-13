@@ -144,6 +144,9 @@ export function Dive() {
 
   return (
     <section ref={section} className="relative" style={{ height: '520vh' }} aria-label={`Inside ${scent.name}: its notes`}>
+      {/* Where "The notes" in the header lands: 160vh into the 420vh of scroll is p = .38, the middle
+          of the first chapter, so you arrive with the top notes fully on screen. */}
+      <span id="notes" className="pointer-events-none absolute left-0 top-[160vh]" aria-hidden />
       <div className="sticky top-0 h-dvh overflow-hidden">
         {/* Room */}
         {/* The top edge fades to exactly the page background (night), so when the browser rubber-bands
