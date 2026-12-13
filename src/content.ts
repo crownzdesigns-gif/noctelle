@@ -17,6 +17,8 @@ export type Scent = {
 
 export const brand = { name: 'Noctelle', sub: 'Maison de parfum · Paris' }
 
+export const menu = { open: 'Menu', close: 'Close' }
+
 /** Header links. Each href is the id of a section on the page. */
 export const nav = [
   { label: 'Collection', href: '#collection' },
