@@ -42,33 +42,13 @@ function DrawnBottle({ scent }: { scent: Scent }) {
   )
 }
 
-/*
- * The generated photos carry a blank ivory label; the house name is printed on it here so the
- * copy stays in content.ts. The box is the label's position in the normalised 800x1200 PNGs.
- * Type is sized in cqw so it scales with the bottle, including under the turntable's transforms.
- */
-function PrintedLabel({ scent }: { scent: Scent }) {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute left-[30.5%] top-[47%] flex h-[17.1%] w-[40.3%] flex-col items-center justify-center gap-[1.2cqw] text-[#2a0e14]"
-    >
-      <span className="font-serif text-[4.6cqw] leading-none tracking-[.12em]">NOCTELLE</span>
-      <span className="text-[2.3cqw] font-normal leading-none tracking-[.18em]">{scent.name.toUpperCase()}</span>
-    </div>
-  )
-}
-
 export function Bottle({ scent, className = '' }: { scent: Scent; className?: string }) {
   return (
-    <div className="relative h-full w-full [container-type:size]">
     <Photo
       src={assets.bottle(scent.id)}
       alt={`${scent.name} bottle`}
       className={`h-full w-full object-contain ${className}`}
       fallback={<DrawnBottle scent={scent} />}
-      overlay={<PrintedLabel scent={scent} />}
     />
-    </div>
   )
 }

@@ -38,6 +38,7 @@ export function Turntable({ inBag, onAdd }: { inBag: Set<string>; onAdd: (id: st
     let raf = 0
     let last = performance.now()
     let shownFront = -1
+    let visible = false
     const paint = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
@@ -63,7 +64,7 @@ export function Turntable({ inBag, onAdd }: { inBag: Set<string>; onAdd: (id: st
         const lift = (1 - depth) * -18 // back bottles sit slightly higher: we look down on the plinth
         el.style.transform = `translate3d(calc(-50% + ${x}px), ${lift}px, 0) scale(${scale})`
         el.style.zIndex = String(Math.round((depth + 1) * 50))
-        el.style.filter = `brightness(${0.45 + (depth + 1) * 0.3})`
+        el.style.filter = `brightness(${(0.45 + (depth + 1) * 0.3).toFixed(3)})`
         if (depth > bestDepth) {
           bestDepth = depth
           best = i
@@ -73,10 +74,22 @@ export function Turntable({ inBag, onAdd }: { inBag: Set<string>; onAdd: (id: st
         shownFront = best
         setFront(best)
       }
-      raf = requestAnimationFrame(paint)
+      raf = visible ? requestAnimationFrame(paint) : 0
     }
-    raf = requestAnimationFrame(paint)
-    return () => cancelAnimationFrame(raf)
+    // Only turn while on screen. Off screen the loop would still restyle five large images every
+    // frame, which starves the browser's painter and leaves unpainted strips elsewhere on the page.
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(paint)
+      }
+    })
+    io.observe(stage.current!)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   // Drag to spin; on release, snap to whichever bottle ended up nearest the front.
@@ -173,7 +186,7 @@ export function Turntable({ inBag, onAdd }: { inBag: Set<string>; onAdd: (id: st
             onClick={() => bringToFront(i)}
             aria-label={`${sc.name}, ${sc.family}. Bring to front.`}
             aria-pressed={front === i}
-            className="absolute bottom-[14%] left-1/2 h-[46%] w-[clamp(90px,14vw,170px)] origin-bottom will-change-transform"
+            className="absolute bottom-[14%] left-1/2 h-[46%] w-[clamp(90px,14vw,170px)] origin-bottom [will-change:transform,filter]"
           >
             <Bottle scent={sc} className="pointer-events-none drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" />
           </button>

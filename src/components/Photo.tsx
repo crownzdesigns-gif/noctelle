@@ -7,16 +7,13 @@ type Props = {
   /** Rendered when the asset file is missing, so the page works with zero assets. */
   fallback: ReactNode
   loading?: 'lazy' | 'eager'
-  /** Drawn on top of the photo only (never on the fallback), e.g. the printed label. */
-  overlay?: ReactNode
 }
 
 /** Shows an optional asset from /public/assets and quietly swaps to a drawn fallback if it 404s. */
-export function Photo({ src, alt, className = '', fallback, loading = 'lazy', overlay }: Props) {
+export function Photo({ src, alt, className = '', fallback, loading = 'lazy' }: Props) {
   const [failed, setFailed] = useState(false)
   if (failed) return <>{fallback}</>
   return (
-    <>
     <img
       src={src}
       alt={alt}
@@ -26,7 +23,5 @@ export function Photo({ src, alt, className = '', fallback, loading = 'lazy', ov
       onError={() => setFailed(true)}
       className={className}
     />
-    {overlay}
-    </>
   )
 }

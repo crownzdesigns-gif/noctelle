@@ -110,7 +110,7 @@ export const footer = {
 }
 
 export const assets = {
-  /** Transparent PNG of each bottle, front-on, cap on. */
+  /** Transparent PNG of each bottle, front-on, cap on. The label text is printed into the image. */
   bottle: (id: string) => `/assets/bottle-${id}.png`,
   /** Transparent cut-out photos of each ingredient. A shape with no loadable photo is drawn instead. */
   notes: {

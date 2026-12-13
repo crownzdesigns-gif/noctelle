@@ -57,12 +57,19 @@ export function Dive() {
       const z = easeIn(clamp(p / DIVE_END))
       if (bottle.current) {
         bottle.current.style.transform = `scale(${1 + BOTTLE_ZOOM * z})`
-        bottle.current.style.opacity = String(1 - clamp((p - DIVE_END * 0.8) / 0.06))
+        const bottleOpacity = 1 - clamp((p - DIVE_END * 0.8) / 0.06)
+        bottle.current.style.opacity = String(bottleOpacity)
+        // Once faded out, drop it entirely: a 14x-scaled invisible layer is still work for the compositor.
+        bottle.current.style.visibility = bottleOpacity > 0 ? 'visible' : 'hidden'
       }
       if (heroCopy.current) heroCopy.current.style.opacity = String(1 - clamp(p / 0.08))
       const flooded = clamp((p - 0.16) / 0.1)
-      if (flood.current) flood.current.style.opacity = String(flooded)
+      if (flood.current) {
+        flood.current.style.opacity = String(flooded)
+        flood.current.style.visibility = flooded > 0 ? 'visible' : 'hidden'
+      }
       cv.style.opacity = String(flooded)
+      cv.style.visibility = flooded > 0 ? 'visible' : 'hidden'
 
       // Chapter weights: 1 at the chapter's centre, gone 0.7 chapter-widths away, so each
       // chapter owns its screen and only blends with its neighbour around the boundary.
@@ -94,6 +101,15 @@ export function Dive() {
             ctx.restore()
           }
         })
+        // Dissolve the ingredients into the seam colour at the bottom edge, so the section end
+        // does not cut them off. Done in the canvas: a CSS mask would be re-composited every frame.
+        const fade = ctx.createLinearGradient(0, h * 0.82, 0, h)
+        fade.addColorStop(0, 'rgba(0,0,0,0)')
+        fade.addColorStop(1, 'rgba(0,0,0,1)')
+        ctx.globalCompositeOperation = 'destination-out'
+        ctx.fillStyle = fade
+        ctx.fillRect(0, h * 0.82, w, h * 0.18)
+        ctx.globalCompositeOperation = 'source-over'
       }
       if (running && !reduced) raf = requestAnimationFrame(frame)
     }
@@ -139,11 +155,13 @@ export function Dive() {
           className="absolute inset-0 opacity-0"
           style={{ background: `linear-gradient(to bottom, transparent 72%, ${seam} 100%), radial-gradient(ellipse at 50% 35%, ${scent.glow} 0%, ${scent.liquid} 45%, #2a060f 100%)` }}
         />
-        <canvas ref={canvas} className="absolute inset-0 h-full w-full opacity-0 [mask-image:linear-gradient(to_bottom,black_82%,transparent)]" aria-hidden />
+        <canvas ref={canvas} className="absolute inset-0 h-full w-full opacity-0" aria-hidden />
 
-        {/* Bottle */}
+        {/* Bottle. Deliberately not a promoted layer (no will-change) and nothing but an image inside:
+            a 14x-scaled layer with live text makes the browser rasterise it at enormous size, run out
+            of tile memory and leave unpainted strips across the hero. */}
         <div className="absolute inset-0 flex items-end justify-center pb-[7vh] md:items-center md:pb-0">
-          <div ref={bottle} className="h-[52vh] w-[35vh] will-change-transform md:h-[64vh] md:w-[43vh]" style={{ transformOrigin: '50% 72%' }}>
+          <div ref={bottle} className="h-[52vh] w-[35vh] md:h-[64vh] md:w-[43vh]" style={{ transformOrigin: '50% 72%' }}>
             <Bottle scent={scent} />
           </div>
         </div>
